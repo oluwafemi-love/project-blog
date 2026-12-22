@@ -1,5 +1,6 @@
 import React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import CodeSnippet from "@/components/CodeSnippet";
 import { loadBlogPost } from "@/helpers/file-helpers.js";
 import BlogHero from "@/components/BlogHero";
 import { BLOG_TITLE } from "@/constants";
@@ -16,29 +17,29 @@ export async function generateMetadata({ params }) {
 
 async function BlogPost({ params }) {
   const { postSlug } = await params;
-  const { frontmatter, content } = await loadBlogPost(postSlug); //{frontmatter, content}
+  const { frontmatter, content } = await loadBlogPost(postSlug);
 
   return (
-    <React.Fragment>
-      <article className={styles.wrapper}>
-        {frontmatter && (
-          <BlogHero
-            title={frontmatter.title}
-            publishedOn={frontmatter.publishedOn}
-          />
-        )}
+    <article className={styles.wrapper}>
+      {frontmatter && (
+        <BlogHero
+          title={frontmatter.title}
+          publishedOn={frontmatter.publishedOn}
+        />
+      )}
 
-        <div className={styles.page}>
-          <MDXRemote
-            source={content}
-            options={{
-              blockJS: false,
-            }}
-          />
-        </div>
-      </article>
-
-    </React.Fragment>
+      <div className={styles.page}>
+        <MDXRemote
+          source={content}
+          options={{
+            blockJS: false,
+          }}
+          components={{
+            pre: CodeSnippet,
+          }}
+        />
+      </div>
+    </article>
   );
 }
 
