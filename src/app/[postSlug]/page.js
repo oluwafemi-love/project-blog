@@ -1,8 +1,8 @@
 import React from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import CodeSnippet from "@/components/CodeSnippet";
-import { loadBlogPost } from "@/helpers/file-helpers.js";
 import BlogHero from "@/components/BlogHero";
+import MDX_COMPONENTS from "@/helpers/mdx-components";
+import { loadBlogPost } from "@/helpers/file-helpers.js";
 import { BLOG_TITLE } from "@/constants";
 import styles from "./postSlug.module.css";
 
@@ -34,9 +34,7 @@ async function BlogPost({ params }) {
           options={{
             blockJS: false,
           }}
-          components={{
-            pre: CodeSnippet,
-          }}
+          components={MDX_COMPONENTS}
         />
       </div>
     </article>
